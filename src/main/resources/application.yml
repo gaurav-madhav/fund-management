@@ -1,0 +1,15 @@
+# Defaults to in-memory H2 (PostgreSQL mode) so the app runs with zero setup.
+# docker-compose overrides the datasource via SPRING_DATASOURCE_* env vars.
+spring:
+  datasource:
+    url: jdbc:h2:mem:funds;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+server:
+  port: 8080
