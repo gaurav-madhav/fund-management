@@ -51,11 +51,3 @@ curl -X POST localhost:8080/api/transactions -H 'Content-Type: application/json'
 curl localhost:8080/api/funds/1/report
 curl localhost:8080/api/investors/1/report
 ```
-
-## Error format
-Errors use RFC 7807 `ProblemDetail`: 400 validation/malformed input, 404 not found,
-409 duplicate or referenced record (e.g. deleting a fund that has transactions).
-
-## Notes
-- H2 data is lost on restart; PostgreSQL data persists only while the compose volume exists.
-- Money is `NUMERIC(19,4)` / `BigDecimal`, never floating point.
